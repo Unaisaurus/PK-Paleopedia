@@ -1,0 +1,4 @@
+sample-herd:
+  name: Sample herd
+  description: A made-up group type, for trying out species that form groups.
+  formsGroups: true

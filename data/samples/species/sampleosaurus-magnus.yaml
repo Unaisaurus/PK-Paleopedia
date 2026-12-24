@@ -1,0 +1,27 @@
+scientificName: Sampleosaurus magnus
+clade: sample-subclade
+gameClade: sample-clade
+eras: [sample-era-a]
+regions: [sample-region]
+biography: |
+  This species doesn't exist. It stands in for a large animal that lives in herds, so that filters, sorting and the group calculator have something to work with.
+
+  A second paragraph shows how longer texts are spaced.
+skins:
+  - { id: one, name: Sample skin 1 }
+  - { id: two, name: Sample skin 2 }
+size:
+  male: { length: [20, 24], height: [6.5, 7.8], weight: [21000, 33000] }
+  female: { length: [17, 20.5], height: [5.6, 6.7], weight: [15000, 23500] }
+management: { baseRating: 5000 }
+habitat:
+  biomes: [tropical, coastal]
+  space:
+    male: { first: 5000, next: 3000 }
+    female: { first: 4500, next: 2700 }
+  crowding: 40
+  temperature: [16, 34]
+  nature: { forest: [20, 40], field: [30, 70], shrubs: [5, 25] }
+feeding: { diets: [herbivore, frugivore] }
+social: { groupType: sample-herd, males: [1, 3], females: [5, 9] }
+breeding: { season: [nov, dec, jan], clutch: [2, 4] }

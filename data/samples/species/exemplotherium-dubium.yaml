@@ -1,0 +1,5 @@
+# Almost empty on purpose, to show what a page looks like before its data arrives.
+scientificName: Exemplotherium dubium
+eras: [sample-era-a]
+skins:
+  - { id: one, name: Sample skin }

@@ -1,0 +1,13 @@
+scientificName: Sampleodon minor
+clade: sample-clade
+gameClade: sample-clade
+eras: [cretaceous]
+regions: [usa]
+biography: This species doesn't exist. It stands in for a small animal.
+skins:
+  - { id: one, name: Sample skin }
+size:
+  both: { length: [1.4, 1.7], height: [0.5, 0.6], weight: [14, 23] }
+management: { baseRating: 900 }
+habitat: { biomes: [wetland] }
+feeding: { diets: [insectivore, frugivore] }

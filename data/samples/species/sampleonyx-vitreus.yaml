@@ -1,0 +1,16 @@
+scientificName: Sampleonyx vitreus
+vivarium: arboreal
+clade: sample-subclade
+gameClade: sample-clade
+eras: [sample-era-b]
+regions: [sample-region]
+biography: This species doesn't exist. It stands in for an animal that lives in a Vivarium.
+skins:
+  - { id: one, name: Sample skin }
+size:
+  both: { length: [0.2, 0.3], weight: [0.1, 0.2] }
+management: { baseRating: 350 }
+habitat: { biomes: [tropical] }
+feeding: { diets: [insectivore] }
+nigel:
+  - This is where a quote would go. It was never said by anyone.

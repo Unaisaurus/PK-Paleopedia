@@ -1,0 +1,51 @@
+# category is one of the trait-categories IDs in terms.yaml.
+
+aggressive:
+  name: Aggressive
+  category: ecology
+  description: Actively confronts threats and rivals, even when conflict could be avoided.
+
+fearless:
+  name: Fearless
+  category: ecology
+  description: Shows little regard for danger and rarely backs down from a challenge.
+
+aggressive-nest-defender:
+  name: Aggressive Nest Defender
+  category: aggression
+  description: Will defend its nest against any intruders that are not part of the animal's family.
+
+dedicated-family-protection:
+  name: Dedicated Family Protection
+  category: aggression
+  description: Will join family members in defending against threats.
+
+group-protection:
+  name: Group Protection
+  category: aggression
+  description: Will join social group members in defending against threats.
+
+defensive-against-predators:
+  name: Defensive against Predators
+  category: aggression
+  description: Will actively defend against any attacking predators.
+
+territorial-aggression:
+  name: Territorial Aggression
+  category: aggression
+  description: May attack animals of other species that get close enough.
+
+cannibalise-babies:
+  name: Cannibalise Babies
+  category: aggression
+  description: Will eat babies of their own species when hungry, excluding their offspring.
+
+seasonal-sparring:
+  name: Seasonal Sparring
+  category: aggression
+  description: Will fight other males during the breeding season.
+
+feed-aggression:
+  name: Feed Aggression
+  category: aggression
+  description: May threaten or chase away other animals that approach while feeding.

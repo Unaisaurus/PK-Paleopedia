@@ -1,0 +1,219 @@
+# Text that belongs to the website itself. Text from the game lives in the other data files.
+# Words in {curly brackets} are filled in by the site, so keep them as they are.
+
+site:
+  name: PK Paleopedia
+  tagline: Unofficial Prehistoric Kingdom companion
+  language: Language
+  skip: Skip to the page content
+  footer: This is an unofficial fan project, not connected with the game's developers. Prehistoric Kingdom's text, names and images belong to their owners.
+  close: Close
+  pending: Pending
+  sample: Sample
+  sample-note: This is a made-up species for testing the layout. None of its values come from the game.
+
+not-found:
+  title: This page doesn't exist
+  text: The address may be mistyped, or the page may have moved.
+  link: Go to the Paleopedia
+
+browse:
+  title: Paleopedia
+  intro: Browse the animals of Prehistoric Kingdom by size, habitat, diet and family tree.
+  search: Search by name
+  sort: Sort by
+  filters: Filters
+  clear: Clear filters
+  favorites: Favorites
+  remove: "Remove filter: {name}"
+  results:
+    one: "{n} species"
+    other: "{n} species"
+  none: No species match. Try removing a filter.
+  no-favorites: You haven't added any favorites yet. Choose the heart on an animal to keep it here.
+  up-to: "Up to {n}"
+
+sort:
+  name-up: Name, A to Z
+  name-down: Name, Z to A
+  longest: Longest first
+  shortest: Shortest first
+  tallest: Tallest first
+  heaviest: Heaviest first
+  lightest: Lightest first
+  highest-rating: Highest rating first
+
+facet:
+  clades: Clade
+  eras: Era
+  regions: Region
+  biomes: Biome
+  diets: Diet
+  vivarium: Vivarium
+
+vivarium:
+  any: All animals
+  only: Vivarium only
+  none: No Vivarium animals
+  badge: Lives in a Vivarium
+
+favorite:
+  add: "Add {name} to favorites"
+  remove: "Remove {name} from favorites"
+
+park:
+  add: Add to Park
+  add-named: "Add {name} to a park"
+  soon-title: My Parks is coming next
+  soon-text: "Once it's here, this button will add {name} to any of your parks."
+
+section:
+  overview: Overview
+  size: Physical Characteristics
+  management: Management
+  habitat: Habitat
+  feeding: Feeding
+  social: Social Behavior
+  breeding: Breeding & Reproduction
+  ecology: Ecology
+  health: Health & Diseases
+  nigel: Nigel's Thoughts
+  gallery: Gallery
+
+profile:
+  sections: Sections of this page
+  skin: Skin
+  no-biography: The biography hasn't been added yet.
+
+image:
+  thumbnail: "{name} — Thumbnail"
+  skin: "{name} — {skin}"
+  silhouette: "{name} — Size comparison with a keeper"
+  gallery: "{name} — {picture}"
+  nigel: Nigel Marven — Dialogue portrait
+  ailment: "{name} — Screenshot"
+
+field:
+  scientific-name: Scientific Name
+  clade: Clade
+  era: Era
+  region: Region
+  formation: Geological Formation
+  checked-in: Checked in game version
+  length: Length
+  height: Height
+  weight: Weight
+  base-rating: Base Rating
+  popularity: Popularity
+  adult-cost: Adult Cost
+  vivarium-type: Vivarium Type
+  biomes: Biomes
+  nature: Nature
+  water-area: Water Area
+  crowding: Crowding
+  fence-grade: Fence Grade
+  fence-height: Fence Height
+  temperature: Temperature Range
+  weather: Frustrating Weather
+  diets: Diets
+  food-intake: Food Intake
+  feeders: Feeders
+  enrichment: Enrichment
+  social-group: Social Group
+  herd-leader: Herd Leader
+  group-cohesion: Group Cohesion
+  males: Males
+  females: Females
+  breeding-season: Breeding Season
+  mating-system: Mating System
+  pregnancy: Pregnancy
+  gestation: Gestation Time
+  embryo-survival: Embryo Survival Chance
+  fecundity: Fecundity
+  family: Family Behaviour
+  parenting: Parenting
+  family-cohesion: Family Cohesion
+  clutch: Clutch Size
+  lifecycle: Lifecycle
+  sexual-maturity: Sexual Maturity
+  lifespan: Average Lifespan
+  nests: Compatible Nests
+
+value:
+  up-to: "Up to {n}"
+  about: "~{n}"
+  level-percent: "{level} ({percent})"
+
+size:
+  key: Each solid bar reaches the smallest adult, and the lighter part reaches the largest.
+  male: Male
+  female: Female
+
+calculator:
+  animal: Rating and Cost Calculator
+  sex: Sex
+  male: Male
+  female: Female
+  age: Age
+  maturity: "{n} maturity"
+  size: Size
+  smallest: Smallest
+  largest: Largest
+  weight: Adult weight in kg
+  mutation: Mutation
+  no-mutation: None
+  rating: Rating
+  cost: Cost
+  exhibit: Exhibit Size Calculator
+  social: Social Group Calculator
+  exhibit-size: Expected Exhibit Size
+  groups: Expected Social Groups
+  nomads: Expected Nomads
+  one-less-male: One male fewer
+  one-more-male: One more male
+  one-less-female: One female fewer
+  one-more-female: One more female
+
+status:
+  confirmed: Checked in game
+  estimate: Estimate
+  pending: Pending
+
+pending:
+  no-data: Not measured in the game yet.
+  young-rating: Ratings of young animals haven't been measured yet.
+  mutation-cost: How a mutation changes the cost isn't known yet.
+  grouping-rules: How the game divides a herd into groups isn't known yet.
+
+season:
+  pick: Choose a month
+  open: In season
+  opens:
+    one: Starts in {n} month
+    other: Starts in {n} months
+
+ecology:
+  show-all: Show all explanations
+  hide-all: Hide explanations
+
+health:
+  diseases: Diseases
+  injuries: Injuries
+  about: What it is
+  leads-to: Can develop into
+  treatment: Treatment
+
+unit:
+  rating: "{n}"
+  m: "{n} m"
+  kg: "{n} kg"
+  m2: "{n} m²"
+  percent: "{n}%"
+  celsius: "{n} ºC"
+  money: "${n}"
+  months:
+    one: "{n} month"
+    other: "{n} months"
+  years:
+    one: "{n} year"
+    other: "{n} years"

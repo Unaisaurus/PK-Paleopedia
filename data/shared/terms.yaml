@@ -1,0 +1,102 @@
+# Short names used across the site, grouped by what they describe.
+# The part before the colon is a permanent ID: never change it once it's in use.
+# The part after the colon is the English text, written as the game writes it.
+
+regions:
+  usa: USA
+
+formations:
+  cloverly: Cloverly Formation
+
+popularity:
+  well-known: Well Known
+
+biomes:
+  tropical: Tropical
+  wetland: Wetland
+  coastal: Coastal
+
+nature-covers:
+  forest: Forest
+  shrubs: Shrubs
+  field: Field
+  barren: Barren
+  aquascape: Aquascape
+
+weather:
+  thunderstorm: Thunderstorm
+  blizzard: Blizzard
+  sandstorm: Sandstorm
+
+fence-grades:
+  high: High
+
+diets:
+  carnivore: Carnivore
+  herbivore: Herbivore
+  frugivore: Frugivore
+  insectivore: Insectivore
+  piscivore: Piscivore
+
+vivarium-types:
+  terrestrial: Terrestrial
+  arboreal: Arboreal
+  amphibious: Amphibious
+
+herd-leaders:
+  none: None
+
+group-cohesion:
+  none: None
+
+fecundity:
+  average: Average
+
+parenting:
+  no-parents: No Parents
+
+family-cohesion:
+  high: High
+
+# Main ecological tags. The game shows these without an explanation.
+ecology-tags:
+  predator: Predator
+  scavenger: Scavenger
+  macro-predator: Macro-Predator
+
+# Headings that traits are grouped under. Add a line here to create a new group.
+trait-categories:
+  ecology: Ecology
+  aggression: Aggression
+
+ailment-categories:
+  unrecoverable: Unrecoverable
+  severe: Severe
+  internal: Internal
+  external: External
+  injury: Injuries
+
+months:
+  jan: Jan
+  feb: Feb
+  mar: Mar
+  apr: Apr
+  may: May
+  jun: Jun
+  jul: Jul
+  aug: Aug
+  sep: Sep
+  oct: Oct
+  nov: Nov
+  dec: Dec
+
+# Gallery pictures that every species gets a place for.
+gallery-slots:
+  babies: Babies
+  adolescents: Adolescents
+  adults: Adults
+  albinism: Albinism
+  melanism: Melanism
+  leucism: Leucism
+  behavior: Interesting behavior
+  habitat: Habitat

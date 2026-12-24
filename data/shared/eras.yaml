@@ -1,0 +1,6 @@
+# Each era has a colour, which its species' cards and pages take on.
+# These follow the international geologic time scale chart.
+
+cretaceous:
+  name: Cretaceous
+  color: "#7FC64E"

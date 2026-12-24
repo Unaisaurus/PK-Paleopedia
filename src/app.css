@@ -1,0 +1,350 @@
+@font-face {
+	font-family: 'National Park';
+	src: url('@fontsource-variable/national-park/files/national-park-latin-wght-normal.woff2') format('woff2');
+	font-weight: 200 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Alegreya';
+	src: url('@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2') format('woff2');
+	font-weight: 400 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Alegreya';
+	src: url('@fontsource-variable/alegreya/files/alegreya-latin-wght-italic.woff2') format('woff2');
+	font-weight: 400 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+/*
+ * Colours. --era is set per species, from eras.yaml, and everything else follows from it.
+ * light-dark() gives each colour its daytime and night-time version.
+ */
+:root {
+	color-scheme: light dark;
+	--sans: 'National Park', 'Gill Sans', 'Trebuchet MS', sans-serif;
+	--serif: 'Alegreya', 'Iowan Old Style', Georgia, serif;
+
+	--paper: light-dark(#fff, #131814);
+	--ink: light-dark(#17211a, #e9eee5);
+	--ink-soft: light-dark(#4b594f, #aab7ac);
+	--line: light-dark(#cfd6cc, #344037);
+	--wash: light-dark(#f1f4ed, #1c241e);
+	--heart: light-dark(#c8203a, #ff7185);
+	--khaki: light-dark(#d3bd8b, #5a4d2e);
+
+	--rock-soil: url('./lib/rocks/soil.svg');
+	--rock-sandstone: url('./lib/rocks/sandstone.svg');
+	--rock-siltstone: url('./lib/rocks/siltstone.svg');
+	--rock-shale: url('./lib/rocks/shale.svg');
+	--rock-limestone: url('./lib/rocks/limestone.svg');
+	--rock-marl: url('./lib/rocks/marl.svg');
+	--rock-chalk: url('./lib/rocks/chalk.svg');
+	--rock-conglomerate: url('./lib/rocks/conglomerate.svg');
+	--rock-gypsum: url('./lib/rocks/gypsum.svg');
+	--rock-tuff: url('./lib/rocks/tuff.svg');
+	--rock-granite: url('./lib/rocks/granite.svg');
+}
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+:root,
+.era {
+	--era: #a9b7a5;
+	/* A large field of the era's colour, and text on it. */
+	--field: light-dark(var(--era), color-mix(in oklab, var(--era) 34%, #0e130f));
+	--field-ink: light-dark(#111b14, #f2f6ee);
+	/* A pale version for backgrounds. */
+	--tint: light-dark(color-mix(in oklab, var(--era) 26%, #fff), color-mix(in oklab, var(--era) 20%, #131814));
+	/* Strong enough for bars, outlines and controls on the page. */
+	--mark: light-dark(color-mix(in oklab, var(--era) 42%, #0c1a10), color-mix(in oklab, var(--era) 82%, #fff));
+	--on-mark: light-dark(#fff, #10170f);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html {
+	-webkit-text-size-adjust: 100%;
+}
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font: 400 17px/1.5 var(--sans);
+	overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+	margin: 0;
+	padding: 0;
+}
+fieldset {
+	border: 0;
+	min-width: 0;
+}
+legend {
+	padding: 0;
+}
+ul,
+ol {
+	list-style: none;
+}
+h1,
+h2,
+h3 {
+	line-height: 1.1;
+	text-wrap: balance;
+}
+h2 {
+	font-size: clamp(28px, 3.2vw, 36px);
+	font-weight: 750;
+}
+h3 {
+	font-size: 20px;
+	font-weight: 700;
+}
+a {
+	color: inherit;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+button,
+input,
+select {
+	font: inherit;
+	color: inherit;
+}
+button,
+select,
+summary,
+label:has(input) {
+	cursor: pointer;
+	touch-action: manipulation;
+}
+button:disabled {
+	cursor: default;
+}
+img {
+	display: block;
+	max-width: 100%;
+}
+:focus-visible {
+	outline: 3px solid var(--mark);
+	outline-offset: 2px;
+}
+
+.wrap {
+	width: 100%;
+	max-width: 1320px;
+	margin-inline: auto;
+	padding-inline: clamp(16px, 4vw, 40px);
+}
+.prose {
+	max-width: 62ch;
+	font: 400 20px/1.5 var(--serif);
+	text-wrap: pretty;
+}
+.prose p + p {
+	margin-top: 0.8em;
+}
+.hidden-label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The two kinds of button. */
+.button,
+.round {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	border: 1.5px solid currentColor;
+	background: transparent;
+	color: inherit;
+	font-weight: 650;
+	text-decoration: none;
+}
+.button {
+	padding: 6px 18px;
+	border-radius: 8px;
+}
+.button.solid {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: var(--paper);
+}
+.round {
+	width: 44px;
+	border-radius: 50%;
+	padding: 0;
+}
+@media (hover: hover) {
+	.button:hover,
+	.round:hover:not(:disabled) {
+		background: color-mix(in oklab, currentColor 12%, transparent);
+	}
+	.button.solid:hover {
+		background: color-mix(in oklab, var(--ink) 86%, var(--paper));
+	}
+}
+
+/* A layer of rock: the era's colour with a survey symbol drawn over it. Set --rock to choose the symbol. */
+.rock {
+	position: relative;
+	background: var(--field);
+	color: var(--field-ink);
+}
+.rock::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: currentColor;
+	opacity: 0.55;
+	mask: var(--rock) 0 0;
+	pointer-events: none;
+}
+
+/* A choice between a few options, where only one can be picked. */
+.choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.choices label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 6px 14px;
+	border: 1.5px solid var(--line);
+	border-radius: 8px;
+	background: var(--paper);
+	color: var(--ink);
+	font-weight: 600;
+}
+.choices input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.choices label:has(:checked) {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: var(--paper);
+}
+.choices label:has(:focus-visible) {
+	outline: 3px solid var(--mark);
+	outline-offset: 2px;
+}
+
+/* Long lists that start closed. */
+details.list {
+	border-top: 1.5px solid var(--ink);
+}
+details.list:last-of-type {
+	border-bottom: 1.5px solid var(--ink);
+}
+details.list > summary {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 60px;
+	font-size: 20px;
+	font-weight: 700;
+	list-style: none;
+}
+details.list > summary::-webkit-details-marker {
+	display: none;
+}
+details.list > summary::before {
+	content: '';
+	width: 10px;
+	height: 10px;
+	margin: 0 6px 0 4px;
+	border: solid currentColor;
+	border-width: 0 2.5px 2.5px 0;
+	rotate: -45deg;
+	transition: rotate 0.15s;
+}
+details.list[open] > summary::before {
+	rotate: 45deg;
+}
+details.list > summary .count {
+	color: var(--ink-soft);
+	font-weight: 500;
+}
+details.list > :not(summary) {
+	padding-bottom: 24px;
+}
+
+dialog {
+	width: min(560px, calc(100vw - 32px));
+	max-height: calc(100dvh - 48px);
+	padding: 28px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--paper);
+	color: var(--ink);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+dialog::backdrop {
+	background: rgb(10 16 12 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+		animation: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Layout inside the sections of a profile. */
+.columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	gap: 36px 56px;
+	align-items: start;
+}
+.stack {
+	display: grid;
+	gap: 40px;
+}
+.block > h3 {
+	margin-bottom: 12px;
+}
+/* The panel around a calculator. */
+.calculator {
+	padding: clamp(18px, 3vw, 30px);
+	border-radius: 14px;
+	background: var(--tint);
+}
+.calculator > h3 {
+	margin-bottom: 18px;
+}

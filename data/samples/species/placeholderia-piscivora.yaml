@@ -1,0 +1,16 @@
+scientificName: Placeholderia piscivora
+clade: theropoda
+gameClade: theropoda
+eras: [sample-era-b]
+regions: [sample-region, usa]
+biography: This species doesn't exist. It stands in for an animal that eats fish.
+skins:
+  - { id: one, name: Sample skin 1 }
+  - { id: two, name: Sample skin 2 }
+  - { id: three, name: Sample skin 3 }
+  - { id: four, name: Sample skin 4 }
+size:
+  both: { length: [7.2, 8.6], height: [2.2, 2.6], weight: [1100, 1900] }
+management: { baseRating: 2400 }
+habitat: { biomes: [coastal, wetland] }
+feeding: { diets: [piscivore, carnivore] }

@@ -1,0 +1,6 @@
+# formsGroups: false means every animal counts as a nomad (measured with Acrocanthosaurus).
+
+none:
+  name: None
+  description: This species forms no groups and requires extra space to house many individuals
+  formsGroups: false

@@ -1,0 +1,132 @@
+# Diseases and injuries.
+# category is one of the ailment-categories IDs in terms.yaml. Every animal that isn't kept
+# in a Vivarium can get the injuries, so species files only list diseases.
+#
+# Still to come from the game, for each entry (they show as "Pending" until then):
+#   description: what it is
+#   leadsTo: [IDs of the ailments it can develop into]
+#   treatment: how it's treated
+
+cataracts:
+  name: Cataracts
+  category: unrecoverable
+
+wasting-disease:
+  name: Wasting Disease
+  category: severe
+
+anthrax:
+  name: Anthrax
+  category: severe
+
+meningitis:
+  name: Meningitis
+  category: severe
+
+bird-flu:
+  name: Bird Flu
+  category: severe
+
+sepsis:
+  name: Sepsis
+  category: severe
+
+pulmonary-edema:
+  name: Pulmonary Edema
+  category: severe
+
+myocarditis:
+  name: Myocarditis
+  category: severe
+
+retroviral-activation:
+  name: Retroviral Activation
+  category: severe
+
+osteomyelitis:
+  name: Osteomyelitis
+  category: internal
+
+pneumonia:
+  name: Pneumonia
+  category: internal
+
+gastroenteritis:
+  name: Gastroenteritis
+  category: internal
+
+larval-migration:
+  name: Larval Migration
+  category: internal
+
+jaundice:
+  name: Jaundice
+  category: internal
+
+roundworms:
+  name: Roundworms
+  category: internal
+
+common-cold:
+  name: Common Cold
+  category: internal
+
+ear-abscess:
+  name: Ear Abscess
+  category: internal
+
+silicosis:
+  name: Silicosis
+  category: internal
+
+stomach-ulcer:
+  name: Stomach Ulcer
+  category: internal
+
+ear-infection:
+  name: Ear Infection
+  category: internal
+
+pemphigus:
+  name: Pemphigus
+  category: external
+
+ringworms:
+  name: Ringworms
+  category: external
+
+mites:
+  name: Mites
+  category: external
+
+foot-rot:
+  name: Foot Rot
+  category: external
+
+mange:
+  name: Mange
+  category: external
+
+parasitic-dermatitis:
+  name: Parasitic Dermatitis
+  category: external
+
+tooth-abscess:
+  name: Tooth Abscess
+  category: injury
+
+limb-fracture:
+  name: Limb Fracture
+  category: injury
+
+hemorrhaging:
+  name: Hemorrhaging
+  category: injury
+
+sprained-limb:
+  name: Sprained Limb
+  category: injury
+
+open-wound:
+  name: Open Wound
+  category: injury

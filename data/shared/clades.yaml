@@ -1,0 +1,13 @@
+# The family tree used for filtering. Each entry names its parent, so the tree can
+# have as many levels as needed. Species point to their most specific clade.
+
+dinosauria:
+  name: Dinosauria
+
+theropoda:
+  name: Theropoda
+  parent: dinosauria
+
+carcharodontosauridae:
+  name: Carcharodontosauridae
+  parent: theropoda

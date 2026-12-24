@@ -1,0 +1,154 @@
+# The file name is this species' permanent ID. Favorites, parks and translations all
+# depend on it, so never rename the file, even if the species' name changes.
+# Leave a value out if it isn't known yet: the site shows it as "Pending".
+
+scientificName: Acrocanthosaurus atokensis
+checkedIn: Update 18
+
+clade: carcharodontosauridae
+gameClade: theropoda # the one clade the in-game Paleopedia shows
+eras: [cretaceous]
+regions: [usa]
+formations: [cloverly]
+# biography: still to come
+
+# The first skin is the one shown when the page opens.
+skins:
+  - { id: blast, name: Blast }
+  - { id: canopy, name: Canopy }
+  - { id: patina, name: Patina }
+
+# Smallest and largest adult. Metres and kilograms.
+size:
+  male: { length: [10.3, 11.9], height: [3.9, 4.6], weight: [4640, 7290] }
+  female: { length: [10.3, 11.9], height: [3.9, 4.6], weight: [4640, 7290] }
+
+management:
+  baseRating: 3520
+  popularity: well-known
+
+habitat:
+  biomes: [tropical, wetland, coastal]
+  # Square metres. "first" is the first animal of that sex, "next" is each one after it.
+  space:
+    male: { first: 3200, next: 3040 }
+    female: { first: 4000, next: 3800 }
+  crowding: 5
+  fenceGrade: high
+  fenceHeight: 4.0
+  temperature: [21, 32]
+  frustratingWeather: [thunderstorm, blizzard, sandstorm]
+  # Percent of the exhibit, lowest to highest.
+  nature:
+    forest: [15, 55]
+    shrubs: [0, 35]
+    field: [20, 60]
+    barren: [0, 30]
+    aquascape: [10, 100]
+  waterArea: 500
+
+feeding:
+  diets: [carnivore]
+  intake: 148 # the game says "Up to 148 kg"
+  feeders:
+    - feeder-tray-4m-meat
+    - blood-pumpkin
+    - feeder-dish-1m-meat
+    - faux-ribcage-large
+    - faux-ribcage-small
+    - feeder-dish-6m-meat
+    - feeder-dish-4m-meat
+    - water-dish-round-small
+    - water-dish-round-large
+  # enrichment: still to come
+
+social:
+  groupType: none
+  herdLeader: none
+  groupCohesion: none
+  males: [0, 0]
+  females: [0, 0]
+
+breeding:
+  season: [feb, mar, apr]
+  matingSystem: polygynous
+  gestation: 5 # months
+  embryoSurvival: 100
+  fecundity: average
+  fecundityPercent: 100
+  parenting: no-parents
+  familyCohesion: high
+  clutch: [6, 12]
+  sexualMaturity: 10 # years, the game says "~10 years"
+  lifespan: 28 # years
+  nests: [strawbed-large, strawbed-medium, nest-large]
+
+ecology:
+  tags: [predator, scavenger, macro-predator]
+  traits:
+    - aggressive
+    - fearless
+    - aggressive-nest-defender
+    - dedicated-family-protection
+    - group-protection
+    - defensive-against-predators
+    - territorial-aggression
+    - cannibalise-babies
+    - seasonal-sparring
+    - feed-aggression
+
+diseases:
+  - cataracts
+  - wasting-disease
+  - anthrax
+  - meningitis
+  - bird-flu
+  - sepsis
+  - pulmonary-edema
+  - myocarditis
+  - retroviral-activation
+  - osteomyelitis
+  - pneumonia
+  - gastroenteritis
+  - larval-migration
+  - jaundice
+  - roundworms
+  - common-cold
+  - ear-abscess
+  - silicosis
+  - stomach-ulcer
+  - ear-infection
+  - pemphigus
+  - ringworms
+  - mites
+  - foot-rot
+  - mange
+  - parasitic-dermatitis
+
+nigel:
+  - Acrocanthosaurus, the “high-spined lizard”. An apex predator, and a good one at that.
+  - The tall neural spines running down its back are what create that beautiful, scenic silhouette, though their function remains a bit of a mystery to us. I’d love to go get a closer look at this particular specimen, but I think I’ll, uh, stay this side of the fence.
+  - They have a great sense of smell, so if you ever find yourself trapped in the Acrocanthosaurus enclosure (and I certainly hope you never do), I don't recommend playing hide-and-seek. They'll sniff you out before you can clean your trousers!
+  - Each side of its upper jaw sports nineteen razor-sharp teeth, but I don't recommend getting close enough to count them all.
+
+# Figures read in the game that the rating and cost calculators work from.
+# "both" means males and females are the same. All without mutations.
+calculator:
+  adultRating:
+    both: { smallest: 3255, largest: 3785 }
+  # maturity is the percentage the game shows, and 100 is an adult.
+  cost:
+    both:
+      - { maturity: 0, smallest: 3005, largest: 3089 }
+      - { maturity: 30, smallest: 7558, largest: 8282 }
+      - { maturity: 100, smallest: 20315, largest: 23623 }
+
+# Results seen in the game. The tests fail if the calculators ever stop matching them.
+checks:
+  animals:
+    - { maturity: 100, weight: 5500, rating: 3445 }
+    - { maturity: 30, sex: female, size: largest, weight: 206, cost: 8282 }
+    - { maturity: 30, sex: female, size: smallest, weight: 155, cost: 7558 }
+  groups:
+    - { males: 1, females: 1, exhibit: 7200 }
+    - { males: 2, females: 2, nomads: 4 }
