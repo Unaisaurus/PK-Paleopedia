@@ -27,29 +27,34 @@ An unofficial companion site for [Prehistoric Kingdom](https://store.steampowere
 Lists refer to things by ID, not by name: `biomes: [tropical, wetland]`. If an ID is mistyped, the site refuses to build and says what's wrong, for example:
 
 ```
-data/species/some-animal.yaml: habitat.biomes.0: "tropicl" isn't in the biomes list. Did you mean "tropical"?
+data/species/some-animal.yaml: habitat → biomes → item 1: "tropicl" isn't in the biomes list. Did you mean "tropical"?
 ```
 
 ### Rules for the data
 
 - Values come from the game. Real-world paleontology and guesses don't go in.
-- `checkedIn` says which game version the numbers were last checked in.
-- `size`, `space`, `adultRating` and `cost` can differ by sex. Write `both:` if they're the same, or `male:` and `female:`.
+- `checkedIn` says which game version the numbers were last checked in. Without it, sizes, ratings and costs show as estimates.
+- `size`, `growth` and `space` can differ by sex. Write `both:` if they're the same, or `male:` and `female:`.
+- `growth` holds the smallest and the largest animal at each age you looked up, without mutations. An adult's length, height and weight go under `size` instead, and its rating and cost under `growth`, at maturity 100.
+- Numbers go without units, and without dots or commas for the thousands: `20315`, `7.6`. Weights are in kilograms, so 1.21 t is `1210`.
+- A text with a colon in it needs quotes around it.
 
 ## Calculators
 
 Every result says how far it can be trusted:
 
-- **Checked in game**: the rule was compared with the game for that species.
+- **Checked in game**: the number comes from the game, or the rule behind it was compared with the game for that species.
 - **Estimate**: worked out from measurements, but not confirmed for that species.
 - **Pending**: the rule isn't known, so there's no number.
 
-A species' own measurements go under `calculator` in its file. Animals or groups you looked up in the game go under `checks`. The tests replay every one of them, so a formula can't stop matching the game without anyone noticing, and they're what turns an estimate into "Checked in game".
+What you enter under `growth` always shows exactly as it is, and the calculators work out the ages and sizes in between. Other animals or groups you looked up go under `checks`. The tests replay every one of them, so a formula can't stop matching the game without anyone noticing, and they're what turns an estimate into "Checked in game".
 
 | | What's known | What isn't |
 | --- | --- | --- |
-| Rating | Adults: a straight line from the smallest to the largest, to the nearest 5, then the mutation's multiplier, rounded up. | Young animals. |
-| Cost | The measured ages and sizes. | The formula in between, and what a mutation does to it. |
+| Length and height | The measured ages, with a straight line in between. | |
+| Weight | The same, but as the cube of a length. | Where an animal suddenly gets much heavier for its length. Acrocanthosaurus does between 10% and 25% maturity, and around 75%. |
+| Rating | A straight line from the smallest animal to the largest. Adults go to the nearest 5. A mutation multiplies the result, rounded up. | Between the measured ages it's an estimate. It comes from the length, if the species' own ratings follow it. |
+| Cost | Every rating point costs the same. For Acrocanthosaurus that's about $6.24. A mutation multiplies the cost at the same rate as the rating. | The exact rounding with a mutation. |
 | Exhibit size | The first animal of each sex needs more space than the others. | |
 | Social groups | Species that form no groups: every animal is a nomad. | How herds are divided into groups. |
 

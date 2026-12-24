@@ -9,5 +9,5 @@ skins:
 size:
   both: { length: [1.4, 1.7], height: [0.5, 0.6], weight: [14, 23] }
 management: { baseRating: 900 }
-habitat: { biomes: [wetland] }
+habitat: { biomes: [boreal, temperate] }
 feeding: { diets: [insectivore, frugivore] }

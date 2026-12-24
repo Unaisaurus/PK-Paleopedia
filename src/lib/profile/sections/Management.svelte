@@ -1,7 +1,7 @@
 <script lang="ts">
+	import { measuredAges } from '#lib/calculators/growth.ts';
 	import AnimalCalculator from '#lib/components/AnimalCalculator.svelte';
 	import Facts from '#lib/components/Facts.svelte';
-	import { forSex } from '#lib/data/index.ts';
 	import { getI18n } from '#lib/i18n/i18n.ts';
 	import type { SectionProps } from '../sections.ts';
 
@@ -10,11 +10,11 @@
 
 	/** From the cheapest adult to the most expensive one, of either sex. */
 	const adultCost = $derived.by((): [number, number] | undefined => {
-		const adults = (['male', 'female'] as const).flatMap(
-			(sex) => forSex(species.calculator?.cost, sex)?.filter((point) => point.maturity === 100) ?? []
-		);
-		if (!adults.length) return undefined;
-		return [Math.min(...adults.map((a) => a.smallest)), Math.max(...adults.map((a) => a.largest))];
+		const costs = (['male', 'female'] as const).flatMap((sex) => {
+			const { smallest, largest } = measuredAges(species, sex).at(-1)!;
+			return [smallest.cost, largest.cost].filter((cost) => cost !== undefined);
+		});
+		return costs.length ? [Math.min(...costs), Math.max(...costs)] : undefined;
 	});
 </script>
 

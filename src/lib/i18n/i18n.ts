@@ -2,6 +2,7 @@ import { createContext } from 'svelte';
 import labelFile from '#data/labels.yaml';
 import { shared, type Dictionary, type Range } from '../data/index.ts';
 import { flattenLabels } from '../data/tree.ts';
+import { decimals } from '../numbers.ts';
 
 export const languages = { en: 'English', eu: 'Euskara' } as const;
 export type Lang = keyof typeof languages;
@@ -68,19 +69,23 @@ export class I18n {
 		return species.name ? this.text(`species.${species.id}.name`, species.name) : species.scientificName;
 	}
 
-	number(n: number, digits = 0) {
+	number(n: number, digits = decimals(n)) {
 		return new Intl.NumberFormat(numberFormat[this.lang], {
 			minimumFractionDigits: digits,
 			maximumFractionDigits: digits
 		}).format(n);
 	}
 
-	/** A number or a range with its unit, such as "10.3–11.9 m". Never breaks across lines. */
+	/**
+	 * A number or a range with its unit, such as "10.3–11.9 m". Never breaks across lines.
+	 * It gets as many decimals as the numbers have, but at least "digits".
+	 */
 	unit(unit: string, value: number | Range, digits?: number): string;
 	unit(unit: string, value: number | Range | undefined, digits?: number): string | undefined;
 	unit(unit: string, value: number | Range | undefined, digits = 0) {
 		if (value === undefined) return undefined;
 		const [from, to] = typeof value === 'number' ? [value, value] : value;
+		digits = Math.max(digits, decimals(from), decimals(to));
 		const n = from === to ? this.number(from, digits) : `${this.number(from, digits)}–${this.number(to, digits)}`;
 		return this.label(`unit.${unit}`, { n }).replaceAll(' ', '\u00a0');
 	}

@@ -348,3 +348,22 @@ dialog::backdrop {
 .calculator > h3 {
 	margin-bottom: 18px;
 }
+.calculator .controls {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+	gap: 26px 56px;
+}
+.calculator legend {
+	padding-bottom: 8px;
+	font-weight: 650;
+}
+.calculator .results {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+	gap: 24px 56px;
+	margin-top: 26px;
+}
+.calculator .controls + .results {
+	padding-top: 22px;
+	border-top: 1.5px solid color-mix(in oklab, var(--ink) 30%, transparent);
+}

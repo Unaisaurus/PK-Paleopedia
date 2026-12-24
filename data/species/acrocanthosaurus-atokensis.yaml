@@ -23,6 +23,35 @@ size:
   male: { length: [10.3, 11.9], height: [3.9, 4.6], weight: [4640, 7290] }
   female: { length: [10.3, 11.9], height: [3.9, 4.6], weight: [4640, 7290] }
 
+# The smallest and the largest animal at each age, measured in the game. "maturity" is the percentage the game shows.
+# 100 is an adult, whose length, height and weight are under "size". Leave out whatever wasn't measured.
+growth:
+  both:
+    - maturity: 0
+      smallest: { length: 1.5, height: 0.6, weight: 6, rating: 481, cost: 3002 }
+      largest: { length: 1.6, height: 0.6, weight: 7, rating: 495, cost: 3089 }
+    - maturity: 10
+      smallest: { length: 2.4, height: 0.9, weight: 23 }
+      largest: { length: 2.5, height: 1.0, weight: 27 }
+    - maturity: 25
+      smallest: { length: 3.5, height: 1.3, weight: 116 }
+      largest: { length: 3.8, height: 1.5, weight: 149 }
+    - maturity: 30
+      smallest: { weight: 155, rating: 1211, cost: 7558 }
+      largest: { weight: 206, rating: 1327, cost: 8282 }
+    - maturity: 50
+      smallest: { length: 5.3, height: 2.0, weight: 418 }
+      largest: { length: 6.0, height: 2.3, weight: 600 }
+    - maturity: 75
+      smallest: { length: 7.6, height: 2.9, weight: 1210 }
+      largest: { length: 8.8, height: 3.4, weight: 2880 }
+    - maturity: 90
+      smallest: { length: 9.1, height: 3.5, weight: 3280 }
+      largest: { length: 10.6, height: 4.1, weight: 5140 }
+    - maturity: 100
+      smallest: { rating: 3255, cost: 20315 }
+      largest: { rating: 3785, cost: 23623 }
+
 management:
   baseRating: 3520
   popularity: well-known
@@ -131,24 +160,10 @@ nigel:
   - They have a great sense of smell, so if you ever find yourself trapped in the Acrocanthosaurus enclosure (and I certainly hope you never do), I don't recommend playing hide-and-seek. They'll sniff you out before you can clean your trousers!
   - Each side of its upper jaw sports nineteen razor-sharp teeth, but I don't recommend getting close enough to count them all.
 
-# Figures read in the game that the rating and cost calculators work from.
-# "both" means males and females are the same. All without mutations.
-calculator:
-  adultRating:
-    both: { smallest: 3255, largest: 3785 }
-  # maturity is the percentage the game shows, and 100 is an adult.
-  cost:
-    both:
-      - { maturity: 0, smallest: 3005, largest: 3089 }
-      - { maturity: 30, smallest: 7558, largest: 8282 }
-      - { maturity: 100, smallest: 20315, largest: 23623 }
-
 # Results seen in the game. The tests fail if the calculators ever stop matching them.
 checks:
   animals:
     - { maturity: 100, weight: 5500, rating: 3445 }
-    - { maturity: 30, sex: female, size: largest, weight: 206, cost: 8282 }
-    - { maturity: 30, sex: female, size: smallest, weight: 155, cost: 7558 }
   groups:
     - { males: 1, females: 1, exhibit: 7200 }
     - { males: 2, females: 2, nomads: 4 }

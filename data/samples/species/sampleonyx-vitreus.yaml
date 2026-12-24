@@ -10,7 +10,7 @@ skins:
 size:
   both: { length: [0.2, 0.3], weight: [0.1, 0.2] }
 management: { baseRating: 350 }
-habitat: { biomes: [tropical] }
+habitat: { biomes: [tropical, temperate] }
 feeding: { diets: [insectivore] }
 nigel:
   - This is where a quote would go. It was never said by anyone.

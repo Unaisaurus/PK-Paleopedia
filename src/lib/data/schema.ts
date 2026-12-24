@@ -7,7 +7,8 @@
 import { z } from 'zod';
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'IDs use lowercase letters, digits and hyphens');
-const text = z.string().trim().min(1);
+const text = z.string('write some text here, inside "quotes" if it has a colon in it').trim().min(1);
+const number = z.number('write a plain number, such as 20315 or 7.6, without commas or units');
 
 const dictionary = <T extends z.ZodType>(entry: T) => z.record(id, entry);
 const named = z.strictObject({ name: text });
@@ -37,7 +38,7 @@ export const sharedSchema = z.strictObject({
 	objects: dictionary(named),
 	clades: dictionary(named.extend({ parent: id.optional() })),
 	eras: dictionary(named.extend({ color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'use a colour like "#7FC64E"') })),
-	mutations: dictionary(named.extend({ ratingMultiplier: z.number().positive() })),
+	mutations: dictionary(named.extend({ multiplier: number.positive() })),
 	'group-types': dictionary(described.extend({ formsGroups: z.boolean() })),
 	'mating-systems': dictionary(described),
 	traits: dictionary(described.extend({ category: id })),
@@ -49,10 +50,14 @@ export const sharedSchema = z.strictObject({
 export type Shared = z.infer<typeof sharedSchema>;
 export type Dictionary = keyof Shared;
 
-const amount = z.number().nonnegative();
-const percent = z.number().min(0).max(100);
+const amount = number.nonnegative();
+/** Ratings and costs never have decimals. This also catches 20.315 typed for 20315. */
+const points = amount.int('write a whole number, such as 20315, without dots or commas');
+const percent = number.min(0).max(100);
 const range = (value: z.ZodType<number>) =>
-	z.tuple([value, value]).refine(([from, to]) => from <= to, 'the smaller number goes first');
+	z
+		.tuple([value, value], 'write two plain numbers, such as [4640, 7290], without dots or commas for the thousands')
+		.refine(([from, to]) => from <= to, 'the smaller number goes first');
 
 /** Values that can differ between males and females. "both" is short for "the same for each". */
 const bySex = <T extends z.ZodType>(value: T) =>
@@ -62,6 +67,24 @@ const bySex = <T extends z.ZodType>(value: T) =>
 			(v) => (v.both !== undefined) !== (v.male !== undefined && v.female !== undefined),
 			'give either "both", or "male" and "female"'
 		);
+
+/** Lists have to go from young to old. */
+const byAge = <T extends z.ZodType<{ maturity: number }>>(age: T) =>
+	z
+		.array(age)
+		.min(1)
+		.refine(
+			(ages) => ages.every((a, i) => i === 0 || a.maturity > ages[i - 1]!.maturity),
+			'list the ages from youngest to oldest'
+		);
+
+const measured = z.strictObject({
+	length: amount.optional(),
+	height: amount.optional(),
+	weight: amount.optional(),
+	rating: points.optional(),
+	cost: points.optional()
+});
 
 /** Needs the dictionaries, so that a species can only mention things that exist in them. */
 export function speciesSchema(shared: Shared) {
@@ -96,9 +119,21 @@ export function speciesSchema(shared: Shared) {
 				weight: range(amount).optional()
 			})
 		).optional(),
+		/** The smallest and the largest animal at each age, without mutations. */
+		growth: bySex(
+			byAge(
+				z
+					.strictObject({ maturity: percent, smallest: measured.optional(), largest: measured.optional() })
+					.refine(
+						({ maturity, smallest, largest }) =>
+							maturity < 100 || ![smallest, largest].some((a) => a?.length ?? a?.height ?? a?.weight),
+						'the length, height and weight of adults go under "size"'
+					)
+			)
+		).optional(),
 
 		management: z
-			.strictObject({ baseRating: amount.optional(), popularity: ref('popularity').optional() })
+			.strictObject({ baseRating: points.optional(), popularity: ref('popularity').optional() })
 			.optional(),
 
 		habitat: z
@@ -108,7 +143,7 @@ export function speciesSchema(shared: Shared) {
 				crowding: percent.optional(),
 				fenceGrade: ref('fence-grades').optional(),
 				fenceHeight: amount.optional(),
-				temperature: range(z.number()).optional(),
+				temperature: range(number).optional(),
 				frustratingWeather: refs('weather').optional(),
 				nature: z.record(ref('nature-covers'), range(percent)).optional(),
 				waterArea: amount.optional()
@@ -160,21 +195,6 @@ export function speciesSchema(shared: Shared) {
 		/** Extra gallery pictures, on top of the ones every species has. */
 		gallery: z.array(z.strictObject({ id, name: text })).optional(),
 
-		calculator: z
-			.strictObject({
-				adultRating: bySex(z.strictObject({ smallest: amount, largest: amount })).optional(),
-				cost: bySex(
-					z
-						.array(z.strictObject({ maturity: percent, smallest: amount, largest: amount }))
-						.min(1)
-						.refine(
-							(points) => points.every((p, i) => i === 0 || p.maturity > points[i - 1]!.maturity),
-							'list the ages from youngest to oldest'
-						)
-				).optional()
-			})
-			.optional(),
-
 		checks: z
 			.strictObject({
 				animals: z
@@ -185,8 +205,8 @@ export function speciesSchema(shared: Shared) {
 							size: z.enum(['smallest', 'largest']).optional(),
 							mutation: ref('mutations').optional(),
 							weight: amount.optional(),
-							rating: amount.optional(),
-							cost: amount.optional()
+							rating: points.optional(),
+							cost: points.optional()
 						})
 					)
 					.optional(),

@@ -1,14 +1,14 @@
 # Mutations apply to whichever skin an animal has, one at a time.
-# ratingMultiplier was measured in the game. Results are rounded up.
+# The multiplier applies to both the rating and the cost. Results are rounded up.
 
 albinism:
   name: Albinism
-  ratingMultiplier: 2
+  multiplier: 2
 
 melanism:
   name: Melanism
-  ratingMultiplier: 2.5
+  multiplier: 2.5
 
 leucism:
   name: Leucism
-  ratingMultiplier: 3
+  multiplier: 3

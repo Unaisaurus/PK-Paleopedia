@@ -13,13 +13,19 @@ export interface SiteData {
 	labels: Record<string, string>;
 }
 
+function readFile(root: string, file: string): unknown {
+	try {
+		return parse(readFileSync(join(root, file), 'utf8'));
+	} catch (error) {
+		throw new Error(describe([`${file}: ${(error as Error).message}`]), { cause: error });
+	}
+}
+
 function readFolder(root: string, folder: string) {
 	const path = join(root, folder);
 	if (!existsSync(path)) return {};
 	const files = readdirSync(path).filter((name) => name.endsWith('.yaml'));
-	return Object.fromEntries(
-		files.sort().map((name) => [`/${folder}/${name}`, parse(readFileSync(join(path, name), 'utf8')) as unknown])
-	);
+	return Object.fromEntries(files.sort().map((name) => [`/${folder}/${name}`, readFile(root, `${folder}/${name}`)]));
 }
 
 /** Throws one readable message that lists every problem found. */
@@ -29,13 +35,13 @@ export function readData({ root = process.cwd(), samples = true } = {}): SiteDat
 		...(samples ? readFolder(root, `data/samples/${name}`) : {})
 	});
 	const problems: string[] = [];
-	const report = (file: string, error: z.ZodError) =>
-		problems.push(...error.issues.map((i) => `${file}: ${i.path.join('.') || 'file'}: ${i.message}`));
+	const report = (file: string, content: unknown, error: z.ZodError) =>
+		problems.push(...error.issues.map((issue) => `${file}: ${place(content, issue.path)}: ${explain(issue)}`));
 
 	const merged = mergeShared(folders('shared'));
 	const parsed = sharedSchema.safeParse(merged);
 	if (!parsed.success) {
-		report('data/shared', parsed.error);
+		report('data/shared', merged, parsed.error);
 		throw new Error(describe(problems));
 	}
 	const shared = parsed.data;
@@ -60,7 +66,7 @@ export function readData({ root = process.cwd(), samples = true } = {}): SiteDat
 	for (const [path, content] of Object.entries(folders('species'))) {
 		const result = schema.safeParse(content);
 		if (!result.success) {
-			report(path.slice(1), result.error);
+			report(path.slice(1), content, result.error);
 			continue;
 		}
 		const { clade, gameClade } = result.data;
@@ -70,8 +76,26 @@ export function readData({ root = process.cwd(), samples = true } = {}): SiteDat
 	}
 
 	if (problems.length) throw new Error(describe(problems));
-	return { shared, species, labels: flattenLabels(parse(readFileSync(join(root, 'data/labels.yaml'), 'utf8'))) };
+	return { shared, species, labels: flattenLabels(readFile(root, 'data/labels.yaml') as Parameters<typeof flattenLabels>[0]) };
 }
+
+/** Where something is in a file, such as "growth → both → maturity 75 → smallest". Lists count from 1. */
+function place(content: unknown, path: PropertyKey[]) {
+	let here = content as Record<PropertyKey, unknown> | undefined;
+	const steps = path.map((key) => {
+		const inList = Array.isArray(here);
+		here = here?.[key] as typeof here;
+		if (!inList) return String(key);
+		return here?.maturity === undefined ? `item ${Number(key) + 1}` : `maturity ${String(here.maturity)}`;
+	});
+	return steps.join(' → ') || 'file';
+}
+
+/** "20,315" reads as 20 followed by a field called 315. */
+const explain = (issue: z.core.$ZodIssue) =>
+	issue.code === 'unrecognized_keys' && issue.keys.some((key) => /^\d+$/.test(key))
+		? 'there is a comma inside a number. Write 20315 instead of 20,315, and 7.6 instead of 7,6'
+		: issue.message;
 
 const describe = (problems: string[]) =>
 	`${problems.length === 1 ? 'There is a problem' : `There are ${problems.length} problems`} in the data folder:\n` +

@@ -1,41 +1,45 @@
-import { forSex, type Species } from '../data/merge.ts';
+import type { Sex, Species } from '../data/merge.ts';
 import type { Shared } from '../data/schema.ts';
+import { measured, measuredAges } from './growth.ts';
 import { rating } from './rating.ts';
-import { between, pending, type Animal, type Result } from './types.ts';
+import { pending, type Animal, type Result } from './types.ts';
+
+type Costed = Pick<Species, 'size' | 'growth' | 'checks' | 'checkedIn'>;
 
 /**
- * Not the game's own formula yet. It returns the measured cost at every measured point, and in between:
- * - adults cost a fixed price per rating point (both measured Acrocanthosaurus adults cost $6.2412 per point)
- * - younger animals follow a straight line from one measured age to the next
+ * A mutation multiplies the cost at the same rate as the rating, rounding up.
  *
- * More measured ages in a species file make it more accurate without any change here.
+ * That counts as confirmed once the species' "checks" include the cost of a mutated animal,
+ * because the exact rounding hasn't been compared with the game yet.
  */
-export function cost(
-	species: Pick<Species, 'calculator' | 'checks'>,
-	animal: Animal,
-	mutations: Shared['mutations']
-): Result {
-	const points = forSex(species.calculator?.cost, animal.sex);
-	if (!points) return pending('no-data');
-	if (animal.mutation) return pending('mutation-cost');
+export function cost(species: Costed, animal: Animal, mutations: Shared['mutations']): Result {
+	const normal = normalCost(species, { ...animal, mutation: undefined }, mutations);
+	if (!animal.mutation || normal.status === 'pending') return normal;
+	const checked = species.checks?.animals?.some((a) => a.mutation && a.cost);
+	return {
+		status: checked ? normal.status : 'estimate',
+		value: Math.ceil(normal.value * mutations[animal.mutation]!.multiplier)
+	};
+}
 
-	const next = points.findIndex((p) => p.maturity >= animal.maturity);
-	const older = points[next];
-	const younger = older?.maturity === animal.maturity ? older : points[next - 1];
-	if (!older || !younger) return pending('no-data');
+/** Every rating point costs the same, whatever the animal's age and size. For Acrocanthosaurus that's about $6.24. */
+function normalCost(species: Costed, animal: Animal, mutations: Shared['mutations']): Result {
+	const seen = measured(species, animal, 'cost');
+	if (seen) return seen;
+	const price = pricePerPoint(species, animal.sex);
+	const points = rating(species, animal, mutations);
+	if (!price) return pending('no-data');
+	if (points.status === 'pending') return points;
+	return { status: price.agreed ? points.status : 'estimate', value: Math.round(points.value * price.value) };
+}
 
-	const measured = older === younger && (animal.size === 0 || animal.size === 1);
-	const status = measured ? 'confirmed' : 'estimate';
-
-	const ends = forSex(species.calculator?.adultRating, animal.sex);
-	const adult = rating(species, animal, mutations);
-	if (animal.maturity === 100 && ends && adult.status !== 'pending') {
-		const pricePerPoint = (older.smallest + older.largest) / (ends.smallest + ends.largest);
-		return { status, value: Math.round(adult.value * pricePerPoint) };
-	}
-
-	const age = older === younger ? 0 : (animal.maturity - younger.maturity) / (older.maturity - younger.maturity);
-	const smallest = between(younger.smallest, older.smallest, age);
-	const largest = between(younger.largest, older.largest, age);
-	return { status, value: Math.round(between(smallest, largest, animal.size)) };
+/** The price that explains every measured animal. The game shows whole dollars, so each one only narrows it down. */
+function pricePerPoint(species: Costed, sex: Sex) {
+	const animals = measuredAges(species, sex).flatMap(({ smallest, largest }) =>
+		[smallest, largest].flatMap(({ rating, cost }) => (rating && cost ? [{ rating, cost }] : []))
+	);
+	if (!animals.length) return undefined;
+	const from = Math.max(...animals.map((a) => (a.cost - 0.5) / a.rating));
+	const to = Math.min(...animals.map((a) => (a.cost + 0.5) / a.rating));
+	return { value: (from + to) / 2, agreed: animals.length > 1 && from <= to };
 }

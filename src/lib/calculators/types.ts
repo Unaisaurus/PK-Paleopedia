@@ -17,7 +17,7 @@ export interface Population {
 }
 
 /** Why a result can't be given yet. Each one has an explanation in labels.yaml, under "pending". */
-export type PendingReason = 'no-data' | 'young-rating' | 'mutation-cost' | 'grouping-rules';
+export type PendingReason = 'no-data' | 'weight-jump' | 'grouping-rules';
 
 /**
  * Every calculator returns one of these, so the page can always say how far to trust a number:
@@ -30,5 +30,3 @@ export type Result<T = number> =
 	| { status: 'pending'; reason: PendingReason };
 
 export const pending = (reason: PendingReason) => ({ status: 'pending', reason }) as const;
-
-export const between = (from: number, to: number, position: number) => from + (to - from) * position;

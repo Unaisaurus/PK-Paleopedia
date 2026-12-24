@@ -12,5 +12,5 @@ skins:
 size:
   both: { length: [7.2, 8.6], height: [2.2, 2.6], weight: [1100, 1900] }
 management: { baseRating: 2400 }
-habitat: { biomes: [coastal, wetland] }
+habitat: { biomes: [desert, coastal] }
 feeding: { diets: [piscivore, carnivore] }

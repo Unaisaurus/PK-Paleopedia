@@ -53,10 +53,4 @@
 		font-size: 24px;
 		font-weight: 700;
 	}
-	.results {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-		gap: 24px 40px;
-		margin-top: 26px;
-	}
 </style>

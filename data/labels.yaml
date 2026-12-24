@@ -150,6 +150,7 @@ size:
   female: Female
 
 calculator:
+  growth: Size by Age
   animal: Rating and Cost Calculator
   sex: Sex
   male: Male
@@ -159,7 +160,7 @@ calculator:
   size: Size
   smallest: Smallest
   largest: Largest
-  weight: Adult weight in kg
+  weight: Weight in kg
   mutation: Mutation
   no-mutation: None
   rating: Rating
@@ -181,8 +182,7 @@ status:
 
 pending:
   no-data: Not measured in the game yet.
-  young-rating: Ratings of young animals haven't been measured yet.
-  mutation-cost: How a mutation changes the cost isn't known yet.
+  weight-jump: An animal's weight jumps somewhere between these ages, so it has to be measured.
   grouping-rules: How the game divides a herd into groups isn't known yet.
 
 season:

@@ -12,9 +12,14 @@ popularity:
   well-known: Well Known
 
 biomes:
+  desert: Desert
+  grassland: Grassland
   tropical: Tropical
   wetland: Wetland
+  scrubland: Scrubland
+  temperate: Temperate
   coastal: Coastal
+  boreal: Boreal
 
 nature-covers:
   forest: Forest

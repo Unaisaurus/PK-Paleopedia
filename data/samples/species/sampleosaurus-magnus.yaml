@@ -15,7 +15,7 @@ size:
   female: { length: [17, 20.5], height: [5.6, 6.7], weight: [15000, 23500] }
 management: { baseRating: 5000 }
 habitat:
-  biomes: [tropical, coastal]
+  biomes: [grassland, scrubland, temperate]
   space:
     male: { first: 5000, next: 3000 }
     female: { first: 4500, next: 2700 }
